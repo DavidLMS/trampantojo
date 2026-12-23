@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trampantojo</title>
+<meta name="description" content="Graba con croma, cambia el fondo y monta el vídeo en el propio dispositivo.">
+<meta name="theme-color" content="#26282b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"mediabunny":"./vendor/mediabunny.min.mjs"}}</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body data-view="rec">
+
+<header>
+  <button id="proj" class="ghost" aria-haspopup="dialog"><span id="projName">Proyecto</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+  <nav aria-label="Pasos">
+    <button data-go="rec">Grabar</button>
+    <button data-go="edit">Montar</button>
+    <button data-go="out">Exportar</button>
+  </nav>
+  <a class="ghost" href="guia.html" target="_blank" rel="noopener">Guía</a>
+</header>
+
+<main>
+  <section id="stageBox" aria-label="Imagen">
+    <div id="stage">
+      <canvas id="view"></canvas>
+      <div id="empty" hidden></div>
+      <div id="count" hidden></div>
+      <div id="tally" hidden><i></i><span>0:00</span></div>
+      <button id="qual" class="chip"></button>
+      <div id="modes" class="seg" role="group" aria-label="Qué ver">
+        <button data-mode="0">Final</button><button data-mode="1">Máscara</button><button data-mode="2">Original</button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <div id="tabs" role="tablist"></div>
+    <div id="body"></div>
+  </aside>
+
+  <section id="deck">
+    <div id="recDeck">
+      <button id="camFlip" class="round" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/></svg></button>
+      <button id="recBtn" aria-label="Grabar"><i></i></button>
+      <button id="takes" class="ghost">Sin tomas</button>
+    </div>
+    <div id="editDeck">
+      <div id="tools"></div>
+      <div id="line"><div id="track"><div id="ruler"></div><div id="clips"></div><div id="mus"></div><div id="head"></div></div></div>
+    </div>
+  </section>
+
+  <section id="out"></section>
+</main>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="file" type="file" hidden multiple>
+<noscript>Esta aplicación necesita JavaScript.</noscript>
+</body>
+</html>
